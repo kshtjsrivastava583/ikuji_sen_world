@@ -451,7 +451,7 @@
                 </div>
                 <div class="sf-group">
                   <label for="parent-phone">Phone Number (WhatsApp preferred)</label>
-                  <input type="tel" id="parent-phone" placeholder="+91 00000 00000" name="Phone Number" required />
+                  <input type="tel" id="parent-phone" placeholder="+91 00000 00000" name="Phone Number" required minlength="10" pattern="[+]?[0-9\s-]{10,18}" title="Please enter a valid phone number" />
                 </div>
                 <div class="sf-group">
                   <label for="parent-email">Email Address (Optional)</label>
