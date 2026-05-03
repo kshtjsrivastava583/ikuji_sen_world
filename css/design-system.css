@@ -390,6 +390,10 @@ a:hover { color: var(--clr-accent); }
   font-size: 0.95rem;
   transition: var(--transition);
 }
+.contact_section input::placeholder, .contact_section textarea::placeholder {
+  color: var(--clr-text-muted);
+  opacity: 1;
+}
 .contact_section input:focus, .contact_section textarea:focus {
   border-color: var(--clr-accent);
   box-shadow: 0 0 0 3px rgba(247,127,0,0.15);
@@ -538,7 +542,7 @@ a:hover { color: var(--clr-accent); }
   background-image: none;
 }
 .c-section span:after {
-  color: rgba(255,255,255,0.85);
+  color: var(--clr-text-muted);
   font-size: 1rem;
   font-weight: 400;
 }
@@ -733,3 +737,117 @@ a:hover { color: var(--clr-accent); }
   box-shadow: var(--shadow-sm);
 }
 
+/* ===== SMART INTAKE FORM ===== */
+.smart-form-container {
+  background: var(--clr-white);
+  padding: 32px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+}
+.smart-form h3 {
+  font-family: var(--font-primary);
+  color: var(--clr-text);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.smart-form p {
+  color: var(--clr-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+.sf-progress {
+  height: 6px;
+  background: var(--clr-bg-alt);
+  border-radius: 3px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+.sf-progress-bar {
+  height: 100%;
+  background: var(--clr-accent);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.sf-step {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+.sf-step.sf-active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sf-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+.sf-group label {
+  display: block;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  margin-bottom: 8px;
+}
+.smart-form input[type="text"],
+.smart-form input[type="email"],
+.smart-form input[type="tel"],
+.smart-form input[type="number"] {
+  width: 100%;
+  padding: 14px 20px;
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+.smart-form input::placeholder, .smart-form textarea::placeholder {
+  color: #9ba4b5;
+  opacity: 1;
+}
+.smart-form input:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 4px rgba(45,106,79,0.1);
+  outline: none;
+}
+.sf-checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sf-checkbox-card {
+  cursor: pointer;
+  margin: 0;
+}
+.sf-checkbox-card input {
+  display: none;
+}
+.sf-card-content {
+  padding: 16px;
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+}
+.sf-checkbox-card:hover .sf-card-content {
+  border-color: var(--clr-primary-light);
+  background: var(--clr-bg-alt);
+}
+.sf-checkbox-card input:checked + .sf-card-content {
+  border-color: var(--clr-primary);
+  background: var(--clr-primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}

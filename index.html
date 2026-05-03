@@ -15,12 +15,12 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <meta name="keywords" content="special education, child therapy, speech therapy, occupational therapy, autism, ADHD, Indirapuram, Ghaziabad, special needs children" />
-  <meta name="description" content="IKUJI SEN WORLD — Specialized therapy & education for children with special needs in Indirapuram, Ghaziabad. 17+ years experience. Speech, Occupational & Physical Therapy. Book a free assessment today." />
+  <meta name="description" content="IKUJI SEN WORLD — Specialized therapy & education for children with special needs in Indirapuram, Ghaziabad. 20+ years experience. Speech, Occupational & Physical Therapy. Book a free assessment today." />
   <meta name="author" content="Deepti Srivastava" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="IKUJI SEN WORLD — Specialized Therapy for Children with Special Needs" />
-  <meta property="og:description" content="17+ years of transforming lives. Speech, Occupational & Physical Therapy in Indirapuram, Ghaziabad." />
+  <meta property="og:description" content="20+ years of transforming lives. Speech, Occupational & Physical Therapy in Indirapuram, Ghaziabad." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ikujisenworld.in/" />
   <meta property="og:image" content="https://ikujisenworld.in/images/logo.png" />
@@ -105,13 +105,13 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-7">
-            <div class="hero-badge">🏆 Trusted by 500+ Families Since 2006</div>
+            <div class="hero-badge">🏆 Trusted by 50+ Families</div>
             <h1>
               Transforming Lives Through<br />
               <span>Specialized Therapy & Education</span>
             </h1>
             <p>
-              IKUJI SEN WORLD provides expert care for children with special needs — Autism, ADHD, Down Syndrome, Learning Disabilities & more. Led by Mrs. Deepti Srivastava with 17+ years of clinical experience.
+              IKUJI SEN WORLD provides expert care for children with special needs — Autism, ADHD, Down Syndrome, Learning Disabilities & more. Led by Mrs. Deepti Srivastava with 20+ years of clinical experience.
             </p>
             <div class="d-flex flex-wrap gap-3">
               <a href="contact.html" class="btn-primary-custom">
@@ -123,11 +123,11 @@
             </div>
             <div class="hero-stats">
               <div class="stat">
-                <span class="stat-number">17+</span>
+                <span class="stat-number">20+</span>
                 <span class="stat-label">Years Experience</span>
               </div>
               <div class="stat">
-                <span class="stat-number">500+</span>
+                <span class="stat-number">50+</span>
                 <span class="stat-label">Families Helped</span>
               </div>
               <div class="stat">
@@ -270,7 +270,11 @@
             </div>
           </div>
         </div>
-    <!-- Google Reviews Section -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Reviews Section -->
   <section class="section-padding" style="background: var(--clr-bg-alt);" id="reviews">
     <div class="container">
       <!-- Google Reviews Header -->
@@ -398,27 +402,94 @@
       </div>
       <div class="row">
         <div class="col-md-6">
-          <form action="https://formspree.io/f/xwkjzraw" method="POST" id="contact-form">
-            <div>
-              <label for="contact-name" class="visually-hidden">Your Name</label>
-              <input type="text" id="contact-name" placeholder="Your Name" name="Your Name" required />
-            </div>
-            <div>
-              <label for="contact-email" class="visually-hidden">Email</label>
-              <input type="email" id="contact-email" placeholder="Email" name="Email" required />
-            </div>
-            <div>
-              <label for="contact-phone" class="visually-hidden">Phone Number</label>
-              <input type="tel" id="contact-phone" placeholder="Phone Number" name="Phone Number" required />
-            </div>
-            <div>
-              <label for="contact-message" class="visually-hidden">Message</label>
-              <input type="text" id="contact-message" class="message-box" placeholder="Tell us about your child's needs..." name="Message" />
-            </div>
-            <div class="d-flex mt-3">
-              <button type="submit">Schedule Assessment</button>
-            </div>
-          </form>
+          <div class="smart-form-container">
+            <form action="https://formspree.io/f/xwkjzraw" method="POST" id="smart-intake-form" class="smart-form">
+              <!-- Progress Bar -->
+              <div class="sf-progress">
+                <div class="sf-progress-bar" id="sf-progress-bar" style="width: 0%;"></div>
+              </div>
+
+              <!-- Step 1: Child Info -->
+              <div class="sf-step sf-active" id="sf-step-1">
+                <h3>Step 1: About Your Child</h3>
+                <p>Tell us a little bit about who we'll be helping.</p>
+                <div class="sf-group">
+                  <label for="child-name">Child's Name</label>
+                  <input type="text" id="child-name" placeholder="E.g. Aryan" name="Child Name" required />
+                </div>
+                <div class="sf-group">
+                  <label for="child-age">Child's Age</label>
+                  <input type="number" id="child-age" placeholder="E.g. 5" name="Child Age" required min="1" max="18" />
+                </div>
+                <button type="button" class="btn-primary-custom w-100 mt-3 justify-content-center" onclick="nextStep(2)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+
+              <!-- Step 2: Needs -->
+              <div class="sf-step" id="sf-step-2">
+                <h3>Step 2: Primary Concerns</h3>
+                <p>What areas are you most concerned about?</p>
+                <div class="sf-checkbox-grid">
+                  <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Speech"> <div class="sf-card-content">🗣️ Speech & Language</div></label>
+                  <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Behavior"> <div class="sf-card-content">🧩 Behavior & Social</div></label>
+                  <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Motor Skills"> <div class="sf-card-content">🏃 Motor Skills (OT/PT)</div></label>
+                  <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Academics"> <div class="sf-card-content">📚 Academics / SpEd</div></label>
+                  <label class="sf-checkbox-card" style="grid-column: 1 / -1;"><input type="checkbox" name="Concerns" value="Diagnosis"> <div class="sf-card-content">📝 Needs Formal Diagnosis</div></label>
+                </div>
+                <div class="d-flex gap-3 mt-4">
+                  <button type="button" class="btn-secondary-custom flex-grow-1 justify-content-center" style="border-color:var(--clr-border);color:var(--clr-text);" onclick="prevStep(1)">Back</button>
+                  <button type="button" class="btn-primary-custom flex-grow-1 justify-content-center" onclick="nextStep(3)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- Step 3: Contact Info -->
+              <div class="sf-step" id="sf-step-3">
+                <h3>Step 3: How to reach you</h3>
+                <p>Where should Deepti Ma'am's team contact you?</p>
+                <div class="sf-group">
+                  <label for="parent-name">Parent/Guardian Name</label>
+                  <input type="text" id="parent-name" placeholder="Your Name" name="Parent Name" required />
+                </div>
+                <div class="sf-group">
+                  <label for="parent-phone">Phone Number (WhatsApp preferred)</label>
+                  <input type="tel" id="parent-phone" placeholder="+91 00000 00000" name="Phone Number" required />
+                </div>
+                <div class="sf-group">
+                  <label for="parent-email">Email Address (Optional)</label>
+                  <input type="email" id="parent-email" placeholder="your@email.com" name="Email" />
+                </div>
+                <div class="d-flex gap-3 mt-4">
+                  <button type="button" class="btn-secondary-custom flex-grow-1 justify-content-center" style="border-color:var(--clr-border);color:var(--clr-text);" onclick="prevStep(2)">Back</button>
+                  <button type="submit" class="btn-primary-custom flex-grow-1 justify-content-center" style="background:#25D366;box-shadow:none;"><i class="fa-brands fa-whatsapp"></i> Submit Request</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <script>
+            let currentStep = 1;
+            function updateProgress() {
+              document.getElementById('sf-progress-bar').style.width = ((currentStep - 1) / 2 * 100) + '%';
+            }
+            function nextStep(step) {
+              const currentDiv = document.getElementById('sf-step-' + (step - 1));
+              const inputs = currentDiv.querySelectorAll('input[required]');
+              for (let input of inputs) {
+                if (!input.checkValidity()) {
+                  input.reportValidity();
+                  return;
+                }
+              }
+              document.getElementById('sf-step-' + (step - 1)).classList.remove('sf-active');
+              document.getElementById('sf-step-' + step).classList.add('sf-active');
+              currentStep = step;
+              updateProgress();
+            }
+            function prevStep(step) {
+              document.getElementById('sf-step-' + (step + 1)).classList.remove('sf-active');
+              document.getElementById('sf-step-' + step).classList.add('sf-active');
+              currentStep = step;
+              updateProgress();
+            }
+          </script>
         </div>
         <div class="col-md-6">
           <div style="position:relative;padding-bottom:75%;height:0;border-radius:12px;overflow:hidden;margin-top:8px;">

@@ -48,13 +48,94 @@
         </div>
         <div class="row">
           <div class="col-md-6">
-            <form action="https://formspree.io/f/xwkjzraw" method="POST" id="contact-form">
-              <div><label for="c-name" class="visually-hidden">Your Name</label><input type="text" id="c-name" placeholder="Your Name" name="Your Name" required /></div>
-              <div><label for="c-email" class="visually-hidden">Email</label><input type="email" id="c-email" placeholder="Email" name="Email" required /></div>
-              <div><label for="c-phone" class="visually-hidden">Phone Number</label><input type="tel" id="c-phone" placeholder="Phone Number" name="Phone Number" required /></div>
-              <div><label for="c-msg" class="visually-hidden">Message</label><input type="text" id="c-msg" class="message-box" placeholder="Tell us about your child's needs..." name="Message" /></div>
-              <div class="d-flex mt-3"><button type="submit">Schedule Assessment</button></div>
-            </form>
+            <div class="smart-form-container">
+              <form action="https://formspree.io/f/xwkjzraw" method="POST" id="smart-intake-form" class="smart-form">
+                <!-- Progress Bar -->
+                <div class="sf-progress">
+                  <div class="sf-progress-bar" id="sf-progress-bar-contact" style="width: 0%;"></div>
+                </div>
+  
+                <!-- Step 1: Child Info -->
+                <div class="sf-step sf-active" id="sf-step-contact-1">
+                  <h3>Step 1: About Your Child</h3>
+                  <p>Tell us a little bit about who we'll be helping.</p>
+                  <div class="sf-group">
+                    <label for="child-name-contact">Child's Name</label>
+                    <input type="text" id="child-name-contact" placeholder="E.g. Aryan" name="Child Name" required />
+                  </div>
+                  <div class="sf-group">
+                    <label for="child-age-contact">Child's Age</label>
+                    <input type="number" id="child-age-contact" placeholder="E.g. 5" name="Child Age" required min="1" max="18" />
+                  </div>
+                  <button type="button" class="btn-primary-custom w-100 mt-3 justify-content-center" onclick="nextStepContact(2)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+  
+                <!-- Step 2: Needs -->
+                <div class="sf-step" id="sf-step-contact-2">
+                  <h3>Step 2: Primary Concerns</h3>
+                  <p>What areas are you most concerned about?</p>
+                  <div class="sf-checkbox-grid">
+                    <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Speech"> <div class="sf-card-content">🗣️ Speech & Language</div></label>
+                    <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Behavior"> <div class="sf-card-content">🧩 Behavior & Social</div></label>
+                    <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Motor Skills"> <div class="sf-card-content">🏃 Motor Skills (OT/PT)</div></label>
+                    <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Academics"> <div class="sf-card-content">📚 Academics / SpEd</div></label>
+                    <label class="sf-checkbox-card" style="grid-column: 1 / -1;"><input type="checkbox" name="Concerns" value="Diagnosis"> <div class="sf-card-content">📝 Needs Formal Diagnosis</div></label>
+                  </div>
+                  <div class="d-flex gap-3 mt-4">
+                    <button type="button" class="btn-secondary-custom flex-grow-1 justify-content-center" style="border-color:var(--clr-border);color:var(--clr-text);" onclick="prevStepContact(1)">Back</button>
+                    <button type="button" class="btn-primary-custom flex-grow-1 justify-content-center" onclick="nextStepContact(3)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                  </div>
+                </div>
+  
+                <!-- Step 3: Contact Info -->
+                <div class="sf-step" id="sf-step-contact-3">
+                  <h3>Step 3: How to reach you</h3>
+                  <p>Where should Deepti Ma'am's team contact you?</p>
+                  <div class="sf-group">
+                    <label for="parent-name-contact">Parent/Guardian Name</label>
+                    <input type="text" id="parent-name-contact" placeholder="Your Name" name="Parent Name" required />
+                  </div>
+                  <div class="sf-group">
+                    <label for="parent-phone-contact">Phone Number (WhatsApp preferred)</label>
+                    <input type="tel" id="parent-phone-contact" placeholder="+91 00000 00000" name="Phone Number" required />
+                  </div>
+                  <div class="sf-group">
+                    <label for="parent-email-contact">Email Address (Optional)</label>
+                    <input type="email" id="parent-email-contact" placeholder="your@email.com" name="Email" />
+                  </div>
+                  <div class="d-flex gap-3 mt-4">
+                    <button type="button" class="btn-secondary-custom flex-grow-1 justify-content-center" style="border-color:var(--clr-border);color:var(--clr-text);" onclick="prevStepContact(2)">Back</button>
+                    <button type="submit" class="btn-primary-custom flex-grow-1 justify-content-center" style="background:#25D366;box-shadow:none;"><i class="fa-brands fa-whatsapp"></i> Submit Request</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <script>
+              let currentStepContact = 1;
+              function updateProgressContact() {
+                document.getElementById('sf-progress-bar-contact').style.width = ((currentStepContact - 1) / 2 * 100) + '%';
+              }
+              function nextStepContact(step) {
+                const currentDiv = document.getElementById('sf-step-contact-' + (step - 1));
+                const inputs = currentDiv.querySelectorAll('input[required]');
+                for (let input of inputs) {
+                  if (!input.checkValidity()) {
+                    input.reportValidity();
+                    return;
+                  }
+                }
+                document.getElementById('sf-step-contact-' + (step - 1)).classList.remove('sf-active');
+                document.getElementById('sf-step-contact-' + step).classList.add('sf-active');
+                currentStepContact = step;
+                updateProgressContact();
+              }
+              function prevStepContact(step) {
+                document.getElementById('sf-step-contact-' + (step + 1)).classList.remove('sf-active');
+                document.getElementById('sf-step-contact-' + step).classList.add('sf-active');
+                currentStepContact = step;
+                updateProgressContact();
+              }
+            </script>
           </div>
           <div class="col-md-6">
             <div style="position:relative;padding-bottom:75%;height:0;border-radius:12px;overflow:hidden;margin-top:8px;">
