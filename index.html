@@ -471,62 +471,7 @@
               </div>
             </form>
           </div>
-          <script>
-            let currentStep = 1;
-            function updateProgress() {
-              document.getElementById('sf-progress-bar').style.width = ((currentStep - 1) / 2 * 100) + '%';
-            }
-            function nextStep(step) {
-              const currentDiv = document.getElementById('sf-step-' + (step - 1));
-              const inputs = currentDiv.querySelectorAll('input[required]');
-              for (let input of inputs) {
-                if (!input.checkValidity()) {
-                  input.reportValidity();
-                  return;
-                }
-              }
-              document.getElementById('sf-step-' + (step - 1)).classList.remove('sf-active');
-              document.getElementById('sf-step-' + step).classList.add('sf-active');
-              currentStep = step;
-              updateProgress();
-            }
-            function prevStep(step) {
-              document.getElementById('sf-step-' + (step + 1)).classList.remove('sf-active');
-              document.getElementById('sf-step-' + step).classList.add('sf-active');
-              currentStep = step;
-              updateProgress();
-            }
-
-            // Google Sheets Form Submission Logic
-            const scriptURL = 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE'; // User needs to replace this
-            const form = document.getElementById('smart-intake-form');
-            const submitBtn = document.getElementById('sf-submit-btn');
-
-            form.addEventListener('submit', e => {
-              e.preventDefault();
-              
-              // Loading state
-              const originalBtnHtml = submitBtn.innerHTML;
-              submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
-              submitBtn.disabled = true;
-
-              // Collect form data
-              let requestBody = new FormData(form);
-
-              fetch(scriptURL, { method: 'POST', body: requestBody })
-                .then(response => {
-                  document.getElementById('sf-step-3').classList.remove('sf-active');
-                  document.getElementById('sf-step-success').classList.add('sf-active');
-                  document.getElementById('sf-progress-bar').style.width = '100%';
-                })
-                .catch(error => {
-                  console.error('Error!', error.message);
-                  alert("There was an error submitting your form. Please try calling us instead.");
-                  submitBtn.innerHTML = originalBtnHtml;
-                  submitBtn.disabled = false;
-                });
-            });
-          </script>
+          </div>
         </div>
         <div class="col-md-6">
           <div style="position:relative;padding-bottom:75%;height:0;border-radius:12px;overflow:hidden;margin-top:8px;">
@@ -597,6 +542,8 @@
 
   <!-- Bootstrap 5 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/smart-form.js"></script>
 </body>
 
 </html>
