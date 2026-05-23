@@ -1,0 +1,36 @@
+/* ===== About Page Styles ===== */
+
+.about ul li {
+  font-size: 16px;
+}
+
+.about ul li + li {
+  margin-top: 10px;
+}
+
+/* Check icons in the about list */
+.about .content ul i {
+  color: var(--clr-accent);
+}
+
+/*--------------------------------------------------------------
+# F.A.Q — Bootstrap Accordion Overrides
+--------------------------------------------------------------*/
+.faq {
+  padding: 60px 0;
+}
+
+.faq .accordion-button:not(.collapsed) {
+  color: var(--clr-primary-dark);
+  background-color: var(--clr-bg-alt);
+  box-shadow: none;
+}
+
+.faq .accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+.faq .accordion-body {
+  color: var(--clr-text-muted);
+  line-height: 1.8;
+}
