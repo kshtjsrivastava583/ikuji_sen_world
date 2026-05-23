@@ -1,0 +1,26 @@
+{
+  "name": "ikuji",
+  "version": "1.0.0",
+  "description": "IKUJI SEN WORLD — Specialized Therapy & Education for Children with Special Needs",
+  "scripts": {
+    "dev": "npx @11ty/eleventy --serve",
+    "build": "npx @11ty/eleventy",
+    "clean": "rm -rf _site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kshtjsrivastava583/ikuji_sen_world.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kshtjsrivastava583/ikuji_sen_world/issues"
+  },
+  "homepage": "https://github.com/kshtjsrivastava583/ikuji_sen_world#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.5",
+    "@11ty/eleventy-img": "^6.0.4"
+  }
+}

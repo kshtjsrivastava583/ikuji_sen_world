@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: "Our Programs — IKUJI SEN WORLD | Therapy & Education Services"
+description: "IKUJI therapy programs — 20+ years of expertise in Speech Therapy, Occupational Therapy, ABA, and Special Education. Trusted by 50+ families."
+keywords: "speech therapy Indirapuram, occupational therapy Ghaziabad, ABA therapy, special education programs, child therapy"
+permalink: /program.html
+---
+
+{% set programs = [
+  { emoji: "🗣️", name: "Speech Therapy", tagline: "Unlock the Power of Communication!", desc: "Our speech therapy program empowers children to develop speech, language, and social communication abilities, enabling them to express themselves with confidence." },
+  { emoji: "🤲", name: "Occupational Therapy", tagline: "Unlock Hidden Potential!", desc: "We focus on improving fine motor skills, sensory processing, and daily living skills. By fostering independence and confidence, we empower children to navigate the world." },
+  { emoji: "🏃", name: "Physical Therapy", tagline: "Unleash the Joy of Movement!", desc: "We enhance gross motor skills, balance, and coordination through fun activities, inspiring children to build a strong foundation for a healthy and active lifestyle." },
+  { emoji: "🧩", name: "Applied Behavior Analysis", tagline: "Unlock the Potential Within!", desc: "Tailored for children with ASD, we improve social, communication, and behavior skills, fostering meaningful connections and building a brighter future." },
+  { emoji: "💻", name: "Assistive Technology", tagline: "Unlock Access to Possibilities!", desc: "We provide tools and support to fully participate in the learning environment and improve daily living skills by harnessing the power of technology." },
+  { emoji: "📚", name: "Special Education", tagline: "Unlock the Path to Success!", desc: "We provide tailored academic and life skills instruction with a holistic approach, nurturing a love for learning and empowering students to reach their full potential." }
+] %}
+
+<section class="section-padding" style="background: linear-gradient(135deg, var(--clr-primary-dark), var(--clr-primary)); color:#fff; text-align:center;">
+  <div class="container">
+    <h1 style="font-family:var(--font-primary);font-weight:800;font-size:2.5rem;">Our Programs & Services</h1>
+    <p style="max-width:650px;margin:16px auto 0;opacity:0.9;font-size:1.05rem;">These programs are used in combination to provide a comprehensive approach to supporting children with special needs.</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="row g-4">
+      {% for p in programs %}
+      <div class="col-md-6 col-lg-4">
+        <div class="condition-card program-card">
+          <div class="icon program-icon">{{ p.emoji }}</div>
+          <h3 class="program-title">{{ p.name }}</h3>
+          <p class="program-tagline">{{ p.tagline }}</p>
+          <p class="program-desc">{{ p.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/contact.html" class="btn-primary-custom"><i class="fa-solid fa-calendar-check"></i> Book Free Assessment</a>
+    </div>
+  </div>
+</section>

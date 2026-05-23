@@ -1,0 +1,39 @@
+---
+layout: base.njk
+title: "Gallery — IKUJI SEN WORLD | Our Center in Photos"
+description: "Photo gallery of IKUJI SEN WORLD — 20+ years of transforming lives. See our therapy sessions and learning activities in Indirapuram, Ghaziabad."
+keywords: "IKUJI gallery, therapy center photos, special needs school Indirapuram, children activities"
+permalink: /gallery.html
+---
+
+{% set galleryImages = [
+  { src: "img.jpg", alt: "Child learning activity at IKUJI center" },
+  { src: "img-2.jpg", alt: "Therapy session at IKUJI" },
+  { src: "img-3.jpg", alt: "Creative learning at IKUJI" },
+  { src: "img-4.jpg", alt: "Student engagement at IKUJI" },
+  { src: "img-5.jpg", alt: "Hands-on learning activities" },
+  { src: "img-6.jpg", alt: "Interactive therapy session" },
+  { src: "img-7.jpg", alt: "Child development activities" },
+  { src: "img-8.jpg", alt: "Fun learning activities" },
+  { src: "img-9.jpg", alt: "Special education classroom" },
+  { src: "img-10.jpg", alt: "Sensory play activities" },
+  { src: "img-11.jpg", alt: "Group therapy session" },
+  { src: "img-12.jpg", alt: "Occupational therapy at IKUJI" },
+  { src: "img-13.jpg", alt: "Happy moments at IKUJI" }
+] %}
+
+<section class="section-padding-sm" style="background:var(--clr-bg-alt);">
+  <div class="container text-center">
+    <h1 style="font-family:var(--font-primary);font-weight:700;font-size:2rem;color:var(--clr-text);">Our Gallery</h1>
+    <p style="color:var(--clr-text-muted);max-width:500px;margin:8px auto 0;">A glimpse into the learning, therapy, and joy at IKUJI SEN WORLD</p>
+  </div>
+</section>
+<section class="section-padding gallery-section">
+  <div class="container">
+    <div class="gallery-grid">
+      {% for img in galleryImages %}
+      <div class="gallery-item">{% image "src/gallery/" + img.src, img.alt, "100vw", "", "lazy", "auto", "400", "300" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

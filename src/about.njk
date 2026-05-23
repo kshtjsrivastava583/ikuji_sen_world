@@ -1,0 +1,97 @@
+---
+layout: base.njk
+title: "About Us — IKUJI SEN WORLD | Special Education Center"
+description: "Learn about IKUJI SEN WORLD — a center for children with special needs founded by Mrs. Deepti Srivastava with 20+ years of experience in psychology and special education."
+keywords: "about IKUJI, special needs center, Deepti Srivastava, child psychologist Indirapuram, special education Ghaziabad"
+permalink: /about.html
+---
+
+{% block head %}
+<link href="/css/about.css?v=2.0" rel="stylesheet" />
+{% endblock %}
+
+<section id="about" class="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="about-heading">About</h2>
+      <p>Who We Are</p>
+    </div>
+    <div class="row content">
+      <div class="col-lg-6">
+        <p class="text-justify" style="font-size:1.05rem;">
+          A Center for Special Needs! We are a dedicated center serving children with special needs, providing comprehensive therapies and support to help them thrive and reach their full potential. With 20+ years of experience as a psychologist and special educator, we have witnessed the challenges faced by families and their incredible strength in overcoming them.
+        </p>
+        <ul style="text-align:justify;">
+          <li><i class="fa-solid fa-check-double" aria-hidden="true"></i> We believe in the power of early intervention and tailored support for children with diverse abilities.</li>
+          <li><i class="fa-solid fa-check-double" aria-hidden="true"></i> Our team of compassionate professionals is committed to creating a nurturing and inclusive environment.</li>
+          <li><i class="fa-solid fa-check-double" aria-hidden="true"></i> We offer educational support, therapeutic interventions, vocational training, and parent counseling.</li>
+          <li><i class="fa-solid fa-check-double" aria-hidden="true"></i> We strive to extend a helping hand to children whose parents may be unaware of their special needs or unable to access therapies.</li>
+          <li><i class="fa-solid fa-check-double" aria-hidden="true"></i> Our mission is to make a positive impact beyond our center walls.</li>
+        </ul>
+      </div>
+      <div class="col-lg-6 pt-4 pt-lg-0">
+        <p class="text-justify" style="font-size:1.05rem;">
+          Through our charitable trust: <strong>IKUJI SEN WORLD</strong>, we work tirelessly to raise awareness, promote inclusivity, and collaborate with schools, organizations, and healthcare professionals to ensure a brighter future for every child.
+        </p>
+        <p class="text-justify" style="font-size:1.05rem;">
+          Our website serves as a platform to connect with families, professionals, and advocates who share our passion for supporting children with special needs. Here, you can explore our services, learn about our team, access valuable resources, and stay updated on upcoming events.
+        </p>
+        <a href="/program.html" class="btn-learn-more">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Founder Section -->
+<section class="founder-section section-padding" aria-labelledby="founder-heading">
+  <div class="container">
+    <div class="heading_container text-center mb-5">
+      <h2 id="founder-heading">Our Founder</h2>
+    </div>
+    <div class="founder-card">
+      <div class="founder-img">
+        {% image "src/images/founder.png", "Mrs. Deepti Srivastava, Founder of IKUJI", "200px", "", "lazy", "auto", "200", "200" %}
+      </div>
+      <div>
+        <h3>Mrs. Deepti Srivastava</h3>
+        <span class="title">Founder & Clinical Director — M.A. Psychology, Special Educator</span>
+        <p>With 20+ years of experience across reputed hospitals and schools, Mrs. Srivastava has dedicated her career to transforming the lives of children with special needs. Her passion for early intervention and holistic care led her to establish IKUJI, creating a warm, inclusive space where every child is given the opportunity to thrive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="faq-heading">F.A.Q</h2>
+      <p>Frequently Asked Questions</p>
+    </div>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">What is the meaning of word Ikuji?</button></h3>
+        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">In Japanese, "Ikuji" (育児) means "child-rearing" or "childcare." It refers to the act of raising and nurturing children, encompassing various aspects of their growth, development, and well-being.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What services does Ikuji provide?</button></h3>
+        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">Ikuji offers specialized services including educational support, occupational therapy, speech therapy, physical therapy, ABA, vocational training, and parent counseling.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">What is Ikuji SEN World?</button></h3>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">Ikuji SEN (Special Education Needs) World is an NGO with multiple objectives: raising awareness about mental disabilities especially in rural areas, providing free-of-cost therapies to diagnosed children, and creating a beautiful future for these children. <a href="/contact.html">Contact us</a> for more details.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Does Ikuji have multiple branches?</button></h3>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">Currently we have one center at <strong>Lane no 2, 107 GF Shakti Khand 4, Indirapuram, Ghaziabad, UP 201014</strong>. We are planning to expand across the country.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
