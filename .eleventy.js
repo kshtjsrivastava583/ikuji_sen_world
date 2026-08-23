@@ -4,7 +4,8 @@ const path = require("path");
 async function imageShortcode(src, alt, sizes = "100vw", classes = "", loading = "lazy", fetchpriority = "auto", width, height) {
   // If the src is an SVG, don't optimize it, just return a regular img tag
   if (src.endsWith('.svg')) {
-    let attrs = `src="${src.replace('src/', '/')}" alt="${alt}" loading="${loading}" decoding="async" class="${classes}"`;
+    const safeAlt = alt.replace(/"/g, '&quot;');
+    let attrs = `src="${src.replace('src/', '/')}" alt="${safeAlt}" loading="${loading}" decoding="async" class="${classes}"`;
     if (width) attrs += ` width="${width}"`;
     if (height) attrs += ` height="${height}"`;
     if (fetchpriority !== "auto") attrs += ` fetchpriority="${fetchpriority}"`;
@@ -40,23 +41,34 @@ async function imageShortcode(src, alt, sizes = "100vw", classes = "", loading =
 module.exports = function(eleventyConfig) {
   eleventyConfig.addNunjucksAsyncShortcode("image", imageShortcode);
 
+  // Auto-generate copyright year
+  eleventyConfig.addFilter("currentYear", function() {
+    return new Date().getFullYear();
+  });
+
+  // Date filter for sitemap
+  eleventyConfig.addFilter("date", function(dateObj, format) {
+    if (format === "%Y-%m-%d") {
+      const d = new Date(dateObj);
+      return d.toISOString().split('T')[0];
+    }
+    return dateObj;
+  });
+
+  // Passthrough copy — only what's needed
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
-  eleventyConfig.addPassthroughCopy("src/fonts");
   eleventyConfig.addPassthroughCopy({"src/gallery": "gallery"});
   eleventyConfig.addPassthroughCopy("CNAME");
-  eleventyConfig.addPassthroughCopy("robots.txt");
-  eleventyConfig.addPassthroughCopy("sitemap.xml");
 
   return {
     dir: {
       input: "src",
       output: "_site",
-      includes: "_includes",
-      layouts: "_layouts"
+      includes: "_includes"
     },
-    templateFormats: ["html", "njk", "md"],
+    templateFormats: ["njk", "md"],
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk"
   };

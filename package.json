@@ -21,6 +21,8 @@
   "homepage": "https://github.com/kshtjsrivastava583/ikuji_sen_world#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5",
-    "@11ty/eleventy-img": "^6.0.4"
+    "@11ty/eleventy-img": "^6.0.4",
+    "@playwright/test": "^1.62.1",
+    "playwright": "^1.62.1"
   }
 }

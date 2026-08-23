@@ -1,0 +1,38 @@
+[
+  {
+    "emoji": "🗣️",
+    "name": "Speech Therapy",
+    "tagline": "Give Your Child a Voice",
+    "desc": "Our speech therapy program empowers children to develop speech, language, and social communication abilities, enabling them to express themselves with confidence."
+  },
+  {
+    "emoji": "🤲",
+    "name": "Occupational Therapy",
+    "tagline": "Building Independence, One Skill at a Time",
+    "desc": "We focus on improving fine motor skills, sensory processing, and daily living skills. By fostering independence and confidence, we empower children to navigate the world."
+  },
+  {
+    "emoji": "🏃",
+    "name": "Physical Therapy",
+    "tagline": "Move with Confidence",
+    "desc": "We enhance gross motor skills, balance, and coordination through fun activities, inspiring children to build a strong foundation for a healthy and active lifestyle."
+  },
+  {
+    "emoji": "🧩",
+    "name": "Applied Behavior Analysis",
+    "tagline": "Science-Backed Progress for ASD",
+    "desc": "Tailored for children with ASD, we improve social, communication, and behavior skills, fostering meaningful connections and building a brighter future."
+  },
+  {
+    "emoji": "💻",
+    "name": "Assistive Technology",
+    "tagline": "Technology That Empowers",
+    "desc": "We provide tools and support to fully participate in the learning environment and improve daily living skills by harnessing the power of technology."
+  },
+  {
+    "emoji": "📚",
+    "name": "Special Education",
+    "tagline": "Personalized Learning Paths",
+    "desc": "We provide tailored academic and life skills instruction with a holistic approach, nurturing a love for learning and empowering students to reach their full potential."
+  }
+]

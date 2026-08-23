@@ -1,10 +1,10 @@
 ---
-layout: base.njk
-title: "IKUJI SEN WORLD — Specialized Therapy & Education for Children with Special Needs"
-description: "IKUJI SEN WORLD — Specialized therapy & education for children with special needs in Indirapuram, Ghaziabad. 20+ years experience. Speech, Occupational & Physical Therapy. Book a free assessment today."
-bodyClass: ""
+title: "IKUJI SEN WORLD — Therapy for Children with Special Needs"
+description: "Speech, Occupational & Physical Therapy for children with special needs in Indirapuram, Ghaziabad. 20+ years experience. Book a free consultation."
+lastModified: "2026-08-23"
 permalink: /index.html
 ---
+{% extends "base.njk" %}
 
 {# Schema.org Local Business #}
 {% block head %}
@@ -12,24 +12,23 @@ permalink: /index.html
 {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
-  "name": "IKUJI SEN WORLD - A Center for Children with Special Needs",
-  "image": "https://ikujisenworld.in/images/logo.png",
-  "url": "https://ikujisenworld.in",
-  "telephone": "+91-8076738496",
+  "name": "{{ site.name }} - {{ site.tagline }}",
+  "image": "{{ site.url }}/images/logo.png",
+  "url": "{{ site.url }}",
+  "telephone": "{{ site.phone }}",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Lane no 2, 107 GF, Shakti Khand 4",
-    "addressLocality": "Indirapuram, Ghaziabad",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "201014",
-    "addressCountry": "IN"
+    "streetAddress": "{{ site.address.street }}",
+    "addressLocality": "{{ site.address.locality }}",
+    "addressRegion": "{{ site.address.region }}",
+    "postalCode": "{{ site.address.postal }}",
+    "addressCountry": "{{ site.address.country }}"
   },
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "20:00" }
   ],
-  "founder": { "@type": "Person", "name": "Deepti Srivastava" },
-  "description": "Specialized therapy and education center for children with special needs. Offering speech therapy, occupational therapy, physical therapy, ABA, and special education.",
-  "priceRange": "$$"
+  "founder": { "@type": "Person", "name": "{{ site.founder }}" },
+  "description": "Specialized therapy and education center for children with special needs. Offering speech therapy, occupational therapy, physical therapy, ABA, and special education."
 }
 </script>
 {% endblock %}
@@ -40,40 +39,40 @@ permalink: /index.html
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-7">
-        <div class="hero-badge">🏆 Trusted by 50+ Families</div>
+        <div class="hero-badge">🏆 20+ Years of Trusted Care in Indirapuram, Ghaziabad</div>
         <h1>
-          Transforming Lives Through<br />
-          <span>Specialized Therapy & Education</span>
+          Expert Therapy for<br />
+          <span>Children with Special Needs</span>
         </h1>
         <p>
-          IKUJI SEN WORLD provides expert care for children with special needs — Autism, ADHD, Down Syndrome, Learning Disabilities & more. Led by Mrs. Deepti Srivastava with 20+ years of clinical experience.
+          Speech, Occupational & Physical Therapy for Autism, ADHD, Down Syndrome, Learning Disabilities & more. Led by Mrs. Deepti Srivastava with 20+ years of clinical experience — trusted by families across <span class="local-mention">Indirapuram</span>, <span class="local-mention">Ghaziabad</span>, and <span class="local-mention">Delhi NCR</span>.
         </p>
         <div class="d-flex flex-wrap gap-3">
-          <a href="/contact.html" class="btn-primary-custom">
-            <i class="fa-solid fa-calendar-check"></i> Book Free Assessment
+          <a href="/contact.html" class="btn-primary-custom pulse-cta">
+            <i class="fa-solid fa-calendar-check"></i> Book Free Consultation
           </a>
-          <a href="tel:+918076738496" class="btn-secondary-custom">
+          <a href="tel:{{ site.phone }}" class="btn-secondary-custom">
             <i class="fa-solid fa-phone"></i> Call Now
           </a>
         </div>
-        <div class="hero-stats">
+        <dl class="hero-stats">
           <div class="stat">
-            <span class="stat-number">20+</span>
-            <span class="stat-label">Years Experience</span>
+            <dd class="stat-number" data-count-to="20" data-count-suffix="+">0</dd>
+            <dt class="stat-label">Years Experience</dt>
           </div>
           <div class="stat">
-            <span class="stat-number">50+</span>
-            <span class="stat-label">Families Helped</span>
+            <dd class="stat-number" data-count-to="50" data-count-suffix="+">0</dd>
+            <dt class="stat-label">Families Helped</dt>
           </div>
           <div class="stat">
-            <span class="stat-number">6</span>
-            <span class="stat-label">Therapy Programs</span>
+            <dd class="stat-number" data-count-to="6" data-count-suffix="">0</dd>
+            <dt class="stat-label">Therapy Programs</dt>
           </div>
           <div class="stat">
-            <span class="stat-number">⭐ 5.0</span>
-            <span class="stat-label">Google Rating</span>
+            <dd class="stat-number">⭐ 5.0</dd>
+            <dt class="stat-label">Google Rating</dt>
           </div>
-        </div>
+        </dl>
       </div>
       <div class="col-lg-5 d-none d-lg-block text-center mt-4 mt-lg-0">
         {% image "src/images/founder.png", "Mrs. Deepti Srivastava, Founder of IKUJI SEN WORLD", "350px", "img-fluid rounded-circle founder-hero-img", "eager", "high", "350", "350" %}
@@ -83,126 +82,306 @@ permalink: /index.html
 </section>
 {% endblock %}
 
+
+{% block content %}
+<!-- What Happens Next — Trust Journey -->
+<section class="section-padding journey-section reveal" aria-labelledby="journey-heading">
+  <div class="container">
+    <div class="heading_container text-center mb-5">
+      <h2 id="journey-heading">What Happens Next</h2>
+      <p>From your first call to your child's first breakthrough — here's exactly what to expect. Located in <span class="local-mention">Indirapuram, Ghaziabad</span>, we serve families across <span class="local-mention">Delhi NCR</span>.</p>
+    </div>
+    <div class="journey-timeline">
+      <div class="journey-step reveal reveal-delay-1">
+        <div class="journey-step-icon" style="border-color:var(--clr-accent);">
+          📋
+        </div>
+        <div>
+          <div class="journey-step-title">Reach Out</div>
+          <div class="journey-step-desc">Fill out our form or call us. Takes 2 minutes.</div>
+        </div>
+      </div>
+      <div class="journey-step reveal reveal-delay-2">
+        <div class="journey-step-icon" style="border-color:var(--clr-primary);">
+          📞
+        </div>
+        <div>
+          <div class="journey-step-title">We Call You</div>
+          <div class="journey-step-desc">Within 24 hours, our team reaches out personally.</div>
+        </div>
+      </div>
+      <div class="journey-step reveal reveal-delay-3">
+        <div class="journey-step-icon" style="border-color:var(--clr-secondary);">
+          🤝
+        </div>
+        <div>
+          <div class="journey-step-title">Free Consultation</div>
+          <div class="journey-step-desc">Meet our team, tour the center, ask anything.</div>
+        </div>
+      </div>
+      <div class="journey-step reveal reveal-delay-4">
+        <div class="journey-step-icon" style="border-color:var(--clr-primary-light);">
+          🔍
+        </div>
+        <div>
+          <div class="journey-step-title">Child Evaluation</div>
+          <div class="journey-step-desc">We assess your child's unique strengths and needs.</div>
+        </div>
+      </div>
+      <div class="journey-step reveal reveal-delay-5">
+        <div class="journey-step-icon" style="border-color:var(--clr-accent);">
+          📊
+        </div>
+        <div>
+          <div class="journey-step-title">Custom Plan</div>
+          <div class="journey-step-desc">A therapy roadmap built around your child.</div>
+        </div>
+      </div>
+      <div class="journey-step reveal reveal-delay-6">
+        <div class="journey-step-icon" style="border-color:var(--clr-secondary);">
+          🌱
+        </div>
+        <div>
+          <div class="journey-step-title">Begin Therapy</div>
+          <div class="journey-step-desc">Watch your child grow, one session at a time.</div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4 reveal">
+      <a href="/contact.html" class="btn-primary-custom">
+        <i class="fa-solid fa-calendar-check"></i> Start Your Journey
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- Conditions We Treat -->
-<section class="conditions-section section-padding" aria-labelledby="conditions-heading">
+<section class="conditions-section section-padding reveal" aria-labelledby="conditions-heading">
   <div class="container">
     <div class="heading_container text-center mb-5">
       <h2 id="conditions-heading">Conditions We Treat</h2>
-      <p>Our expert team provides specialized support for a wide range of developmental and neurological conditions</p>
+      <p>Our expert team provides specialized support for a wide range of developmental and neurological conditions — serving families in <span class="local-mention">Indirapuram</span>, <span class="local-mention">Ghaziabad</span>, <span class="local-mention">Vaishali</span>, <span class="local-mention">Vasundhara</span>, and across <span class="local-mention">Delhi NCR</span></p>
     </div>
     <div class="row g-4">
-      <div class="col-6 col-md-4 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
         <div class="condition-card">
           <div class="icon"><span role="img" aria-label="Puzzle piece">🧩</span></div>
-          <h5>Autism (ASD)</h5>
+          <h3 class="condition-title">Autism (ASD)</h3>
         </div>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
         <div class="condition-card">
           <div class="icon"><span role="img" aria-label="Lightning bolt">⚡</span></div>
-          <h5>ADHD</h5>
+          <h3 class="condition-title">ADHD</h3>
         </div>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
         <div class="condition-card">
           <div class="icon"><span role="img" aria-label="Yellow heart">💛</span></div>
-          <h5>Down Syndrome</h5>
+          <h3 class="condition-title">Down Syndrome</h3>
         </div>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-4">
         <div class="condition-card">
           <div class="icon"><span role="img" aria-label="Open book">📖</span></div>
-          <h5>Learning Disabilities</h5>
+          <h3 class="condition-title">Learning Disabilities</h3>
         </div>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-5">
         <div class="condition-card">
           <div class="icon"><span role="img" aria-label="Speaking head">🗣️</span></div>
-          <h5>Speech Delay</h5>
+          <h3 class="condition-title">Speech Delay</h3>
         </div>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-6">
         <div class="condition-card">
           <div class="icon"><span role="img" aria-label="Brain">🧠</span></div>
-          <h5>Cerebral Palsy</h5>
+          <h3 class="condition-title">Cerebral Palsy</h3>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Our Speciality -->
-<section class="speciality_section section-padding" style="background: var(--clr-bg-alt);" aria-labelledby="speciality-heading">
+<!-- Why IKUJI — Comparison -->
+<section class="section-padding reveal" style="background:var(--clr-white);" aria-labelledby="comparison-heading">
   <div class="container">
     <div class="heading_container text-center mb-5">
-      <h2 id="speciality-heading">Our Speciality</h2>
-      <p>What sets IKUJI apart — a nurturing, safe, and expertly designed environment for every child</p>
+      <h2 id="comparison-heading">Why IKUJI</h2>
+      <p>How we compare — and why families in Indirapuram choose us</p>
+    </div>
+    <div class="comparison-table-wrap reveal">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">What Matters</th>
+            <th scope="col" class="highlight">IKUJI SEN WORLD</th>
+            <th scope="col">Typical Center</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Free initial consultation</th>
+            <td class="check-highlight">✓ Yes, always free</td>
+            <td class="cross">✗ Often charged</td>
+          </tr>
+          <tr>
+            <th scope="row">All therapies under one roof</th>
+            <td class="check-highlight">✓ Speech, OT, PT, ABA, SpEd</td>
+            <td class="cross">✗ Usually 1–2 only</td>
+          </tr>
+          <tr>
+            <th scope="row">Experience of lead therapist</th>
+            <td class="check-highlight">✓ 20+ years</td>
+            <td class="cross">Varies widely</td>
+          </tr>
+          <tr>
+            <th scope="row">Waitlist</th>
+            <td class="check-highlight">✓ No waitlist</td>
+            <td class="cross">✗ Weeks to months</td>
+          </tr>
+          <tr>
+            <th scope="row">Google rating</th>
+            <td class="check-highlight">⭐ 5.0 / 5.0</td>
+            <td class="cross">Varies</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Our Speciality -->
+<section class="speciality_section section-padding reveal" aria-labelledby="speciality-heading">
+  <div class="container">
+    <div class="heading_container text-center mb-5">
+      <h2 id="speciality-heading">What Sets Us Apart</h2>
+      <p>A nurturing, safe, and expertly designed environment where every child thrives</p>
     </div>
     <div class="row">
-      <div class="col-md-6">
+      <div class="col-md-6 reveal reveal-delay-1">
         <div class="content-box">
           <div class="img-box" aria-hidden="true">
             <img src="/images/shield.svg" alt="" width="40" height="40" />
           </div>
           <div class="detail-box">
-            <h6>Safety First</h6>
+            <h3>Safety First</h3>
             <p>We maintain a safe and secure environment with measures in place to prevent accidents and respond to emergencies. Our trained staff members are always vigilant.</p>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-6 reveal reveal-delay-2">
         <div class="content-box">
           <div class="img-box" aria-hidden="true">
             <img src="/images/photo-size.svg" alt="" width="40" height="40" />
           </div>
           <div class="detail-box">
-            <h6>Small Class Size</h6>
+            <h3>Small Class Size</h3>
             <p>We keep class sizes small with a low student-to-teacher ratio, allowing our teachers to provide individualized support and attention to each student's unique needs.</p>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-6 reveal reveal-delay-3">
         <div class="content-box">
           <div class="img-box" aria-hidden="true">
             <img src="/images/help.svg" alt="" width="40" height="40" />
           </div>
           <div class="detail-box">
-            <h6>Infant Care</h6>
-            <p>We offer exceptional infant care services with age-appropriate activities and playtime designed to support growth and development in a nurturing environment.</p>
+            <h3>Early Intervention</h3>
+            <p>We believe in the power of early identification and intervention, providing timely support to help children reach developmental milestones and build lifelong skills.</p>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-6 reveal reveal-delay-4">
         <div class="content-box">
           <div class="img-box" aria-hidden="true">
             <img src="/images/education.svg" alt="" width="40" height="40" />
           </div>
           <div class="detail-box">
-            <h6>Creative Lessons</h6>
+            <h3>Creative Lessons</h3>
             <p>Our teachers develop engaging lessons that spark curiosity — with hands-on, experiential learning designed to help students explore their interests and talents.</p>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-6 reveal reveal-delay-5">
         <div class="content-box">
           <div class="img-box" aria-hidden="true">
             <img src="/images/vegan.svg" alt="" width="40" height="40" />
           </div>
           <div class="detail-box">
-            <h6>Certified Teachers</h6>
-            <p>Our team of highly qualified and certified teachers are passionate about helping every student reach their full potential with years of experience in special education.</p>
+            <h3>Certified Therapists</h3>
+            <p>Our team of highly qualified and certified professionals are passionate about helping every child reach their full potential with years of experience in special education and therapy.</p>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-6 reveal reveal-delay-6">
         <div class="content-box">
           <div class="img-box" aria-hidden="true">
             <img src="/images/planet-earth.svg" alt="" width="40" height="40" />
           </div>
           <div class="detail-box">
-            <h6>Happy Environment</h6>
+            <h3>Happy Environment</h3>
             <p>We foster a sense of community and encourage positive interactions. With a focus on social-emotional learning, we create a happy environment where students thrive.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Developmental Screening Quiz -->
+<section class="section-padding quiz-section reveal" id="screening" aria-labelledby="quiz-heading">
+  <div class="container">
+    <div class="heading_container text-center mb-5">
+      <h2 id="quiz-heading">Is Your Child On Track?</h2>
+      <p>Quick 4-question check based on CDC developmental milestones (ages 6 months – 5 years) — not a diagnosis, just guidance</p>
+    </div>
+    <div class="quiz-container reveal" id="ikuji-quiz">
+      <!-- Age Select -->
+      <div class="quiz-step active" id="quiz-age-select">
+        <p class="quiz-question" style="text-align:center;">How old is your child?</p>
+        <p class="quiz-hint" style="text-align:center;">Select their age group to get milestone-relevant questions.</p>
+        <div class="quiz-age-select">
+          <button type="button" class="quiz-age-btn" data-age="6months">6 Months</button>
+          <button type="button" class="quiz-age-btn" data-age="9months">9 Months</button>
+          <button type="button" class="quiz-age-btn" data-age="1year">1 Year</button>
+          <button type="button" class="quiz-age-btn" data-age="18months">18 Months</button>
+          <button type="button" class="quiz-age-btn" data-age="2years">2 Years</button>
+          <button type="button" class="quiz-age-btn" data-age="3years">3 Years</button>
+          <button type="button" class="quiz-age-btn" data-age="4years">4 Years</button>
+          <button type="button" class="quiz-age-btn" data-age="5years">5 Years</button>
+        </div>
+      </div>
+
+      <!-- Questions -->
+      <div class="quiz-step" id="quiz-questions">
+        <div class="quiz-progress">
+          <div class="quiz-progress-dot"></div>
+          <div class="quiz-progress-dot"></div>
+          <div class="quiz-progress-dot"></div>
+          <div class="quiz-progress-dot"></div>
+        </div>
+        <p class="quiz-hint" style="text-align:center;" id="quiz-q-counter">1 of 4</p>
+        <p class="quiz-question" id="quiz-question-text"></p>
+        <p class="quiz-hint" id="quiz-question-hint"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+
+      <!-- Result -->
+      <div class="quiz-step" id="quiz-result">
+        <div class="quiz-result">
+          <div class="quiz-result-icon"></div>
+          <div class="quiz-result-title"></div>
+          <div class="quiz-result-text"></div>
+          <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <a href="/contact.html" class="btn-primary-custom">
+              <i class="fa-solid fa-calendar-check"></i> Book Free Consultation
+            </a>
+            <button type="button" class="btn-secondary-custom" style="color:var(--clr-primary);border-color:var(--clr-primary);" id="quiz-restart">
+              <i class="fa-solid fa-rotate-left"></i> Try Again
+            </button>
+          </div>
+          <p style="margin-top:20px;font-size:0.75rem;color:var(--clr-text-muted);text-align:center;">This quiz is based on CDC developmental milestones and is for informational purposes only. It is not a medical diagnosis. Please consult a healthcare professional for concerns about your child's development.</p>
         </div>
       </div>
     </div>
@@ -214,54 +393,45 @@ permalink: /index.html
 <svg class="g-review-google" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
 {% endset %}
 
-<section class="section-padding" style="background: var(--clr-bg-alt);" id="reviews">
+<section class="section-padding bg-alt reveal" id="reviews">
   <div class="container">
     <div class="text-center mb-5">
-      <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <div class="g-reviews-hero">
         <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-        <div style="text-align:left;">
-          <div style="font-family:var(--font-primary);font-weight:700;font-size:1.1rem;color:var(--clr-text);">Google Reviews</div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span style="font-weight:700;font-size:1.3rem;color:var(--clr-text);">5.0</span>
-            <span style="color:#FBBC05;font-size:1.1rem;" aria-label="5 out of 5 stars">★★★★★</span>
-            <span style="color:var(--clr-text-muted);font-size:0.85rem;">(Based on Google Reviews)</span>
+        <div class="g-reviews-hero-text">
+          <div class="g-reviews-hero-title">Google Reviews</div>
+          <div class="g-reviews-hero-rating">
+            <span class="g-reviews-hero-score">5.0</span>
+            <span class="g-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="g-reviews-hero-note">(Based on Google Reviews)</span>
           </div>
         </div>
       </div>
-      <div class="heading_container text-center">
+      <div class="heading_container text-center mb-5">
         <h2>What Parents Say About Us</h2>
-        <p>Real reviews from real families on Google</p>
       </div>
     </div>
 
-    <div class="row g-4">
-      {% set reviews = [
-        { initial: "A", color: "#4285F4", text: "I had the privilege of enrolling my child in an outstanding child therapy school IKUJI, and I am delighted to share my experience. This institution has far exceeded my expectations in every aspect, from its compassionate and skilled staff to its comprehensive approach towards fostering emotional well-being in children." },
-        { initial: "P", color: "#EA4335", text: "Very much satisfied with one to one attention provided to child, have observed significant changes in my son after just 4 sessions." },
-        { initial: "R", color: "#34A853", text: "We went to IKUJI centre for our child's assessment. Deepti Ma'am knows ins and outs of child psychology and how to deal with them. She advised us about how to handle the issues related to autism which were very beneficial for my son. Also I find the IKUJI centre very well equipped." },
-        { initial: "S", color: "#FBBC05", textColor: "#333", text: "Ikuji is an ideal place for parents seeking intervention, therapy and counselling for their children with special needs. Deepti maam is a concerned, gifted and experienced therapist who gives valuable insights, support, suggestions and intervention modalities. I have seen my daughter blossom under her capable guidance. Highly recommended." },
-        { initial: "M", color: "#4285F4", text: "IKUJI: A home for children with special needs with a very special therapist. Mrs. Srivastava is highly experienced in speech therapy, special education &amp; rehabilitation. Never felt as a clinic but a home for specially abled children. Only place in Indrapuram with such an interactive atmosphere. Highly recommended!" },
-        { initial: "D", color: "#34A853", text: "Well designed, well equipped center for rehabilitation of special needs. No other center in Indirapuram has all the facilities of special education, occupational therapy and speech therapy at one place." }
-      ] %}
+    <div class="testimonials-carousel" id="testimonials-carousel">
       {% for review in reviews %}
-      <div class="col-md-6 col-lg-4">
-        <div class="g-review-card">
-          <div class="g-review-header">
-            <div class="g-review-avatar" style="background:{{ review.color }};{% if review.textColor %}color:{{ review.textColor }};{% endif %}">{{ review.initial }}</div>
-            <div>
-              <div class="g-review-name">Verified Parent</div>
-              <div class="g-review-meta"><span class="g-review-stars" aria-label="5 out of 5 stars">★★★★★</span> <span class="g-review-date">Google Review</span></div>
-            </div>
-            {{ googleSvg | safe }}
+      <div class="g-review-card">
+        <div class="g-review-header">
+          <div class="g-review-avatar" style="background:{{ review.color }};{% if review.textColor %}color:{{ review.textColor }};{% endif %}">{{ review.initial }}</div>
+          <div>
+            <div class="g-review-name">{{ review.name }}</div>
+            <div class="g-review-meta"><span class="g-review-stars" aria-label="5 out of 5 stars">★★★★★</span> <span class="g-review-date">Google Review</span></div>
           </div>
-          <p class="g-review-text">{{ review.text | safe }}</p>
+          {{ googleSvg | safe }}
         </div>
+        <p class="g-review-text">{{ review.text | replace("&amp;", "&") }}</p>
       </div>
       {% endfor %}
     </div>
 
+    <div class="carousel-nav" id="carousel-dots"></div>
+
     <div class="text-center mt-5">
-      <a href="https://www.google.com/maps/place/IKUJI+A+CENTER+FOR+CHILDREN+WITH+SPECIAL+NEEDS/@28.6515528,77.3688503,17z/" target="_blank" rel="noopener" class="g-review-cta">
+      <a href="https://www.google.com/maps/search/?api=1&query=IKUJI+A+CENTER+FOR+CHILDREN+WITH+SPECIAL+NEEDS+Indirapuram+Ghaziabad" target="_blank" rel="noopener" class="g-review-cta">
         {{ googleSvg | safe }}
         View All Reviews on Google
       </a>
@@ -270,97 +440,27 @@ permalink: /index.html
 </section>
 
 <!-- Contact / Request a Call Back -->
-<section class="contact_section section-padding" id="contact">
+<section class="contact_section section-padding reveal" id="contact">
   <div class="container">
-    <div class="heading_container text-center mb-4">
-      <h2 style="color:#fff;">Schedule a <span style="color:var(--clr-accent-light);">Free Assessment</span></h2>
+    <div class="heading_container text-center mb-5">
+      <h2 class="text-white">Schedule a <span class="text-accent-light">Free Consultation</span></h2>
+      <p class="text-white-muted">Fill out the form below and our team will reach out to you within 24 hours. We're located in <span class="local-mention">Indirapuram, Ghaziabad</span> — easily accessible from <span class="local-mention">Vaishali</span>, <span class="local-mention">Vasundhara</span>, and <span class="local-mention">Kaushambi</span>.</p>
     </div>
     <div class="row">
       <div class="col-md-6">
-        <div class="smart-form-container">
-          <form id="smart-intake-form" class="smart-form" autocomplete="off">
-            <!-- Honeypot (bot protection) -->
-            <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
-            <!-- Progress Bar -->
-            <div class="sf-progress">
-              <div class="sf-progress-bar" id="sf-progress-bar" style="width: 0%;"></div>
-            </div>
-
-            <!-- Step 1: Child Info -->
-            <div class="sf-step sf-active" id="sf-step-1">
-              <h3>Step 1: About Your Child</h3>
-              <p>Tell us a little bit about who we'll be helping.</p>
-              <div class="sf-group">
-                <label for="child-name">Child's Name</label>
-                <input type="text" id="child-name" placeholder="E.g. Aryan" name="Child Name" required />
-              </div>
-              <div class="sf-group">
-                <label for="child-age">Child's Age</label>
-                <input type="number" id="child-age" placeholder="E.g. 5" name="Child Age" required min="1" max="18" />
-              </div>
-              <button type="button" class="btn-primary-custom w-100 mt-3 justify-content-center" data-sf-next="2">Next Step <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-
-            <!-- Step 2: Needs -->
-            <div class="sf-step" id="sf-step-2">
-              <h3>Step 2: Primary Concerns</h3>
-              <p>What areas are you most concerned about?</p>
-              <div class="sf-checkbox-grid">
-                <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Speech"> <div class="sf-card-content">🗣️ Speech & Language</div></label>
-                <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Behavior"> <div class="sf-card-content">🧩 Behavior & Social</div></label>
-                <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Motor Skills"> <div class="sf-card-content">🏃 Motor Skills (OT/PT)</div></label>
-                <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Academics"> <div class="sf-card-content">📚 Academics / SpEd</div></label>
-                <label class="sf-checkbox-card" style="grid-column: 1 / -1;"><input type="checkbox" name="Concerns" value="Diagnosis"> <div class="sf-card-content">📝 Needs Formal Diagnosis</div></label>
-              </div>
-              <div class="d-flex gap-3 mt-4">
-                <button type="button" class="btn-secondary-custom flex-grow-1 justify-content-center" style="border-color:var(--clr-border);color:var(--clr-text);" data-sf-prev="1">Back</button>
-                <button type="button" class="btn-primary-custom flex-grow-1 justify-content-center" data-sf-next="3">Next Step <i class="fa-solid fa-arrow-right"></i></button>
-              </div>
-            </div>
-
-            <!-- Step 3: Contact Info -->
-            <div class="sf-step" id="sf-step-3">
-              <h3>Step 3: How to reach you</h3>
-              <p>Where should Deepti Ma'am's team contact you?</p>
-              <div class="sf-group">
-                <label for="parent-name">Parent/Guardian Name</label>
-                <input type="text" id="parent-name" placeholder="Your Name" name="Parent Name" required />
-              </div>
-              <div class="sf-group">
-                <label for="parent-phone">Phone Number (WhatsApp preferred)</label>
-                <input type="tel" id="parent-phone" placeholder="+91 00000 00000" name="Phone Number" required minlength="10" pattern="[+]?[0-9\s-]{10,18}" title="Please enter a valid phone number" />
-              </div>
-              <div class="sf-group">
-                <label for="parent-email">Email Address (Optional)</label>
-                <input type="email" id="parent-email" placeholder="your@email.com" name="Email" />
-              </div>
-              <div class="d-flex gap-3 mt-4">
-                <button type="button" class="btn-secondary-custom flex-grow-1 justify-content-center" style="border-color:var(--clr-border);color:var(--clr-text);" data-sf-prev="2">Back</button>
-                <button type="submit" id="sf-submit-btn" class="btn-primary-custom flex-grow-1 justify-content-center" style="background:#25D366;box-shadow:none;"><i class="fa-brands fa-whatsapp"></i> Submit Request</button>
-              </div>
-            </div>
-
-            <!-- Success Message -->
-            <div class="sf-step" id="sf-step-success" style="text-align:center; padding: 40px 20px;">
-              <div style="font-size: 4rem; color: #25D366; margin-bottom: 20px;"><i class="fa-solid fa-circle-check"></i></div>
-              <h3 style="color: var(--clr-primary);">Request Sent Successfully!</h3>
-              <p style="color: var(--clr-text-muted);">Thank you. Mrs. Deepti Srivastava's team will contact you shortly.</p>
-            </div>
-          </form>
-        </div>
+        {% include "intake-form.njk" %}
       </div>
       <div class="col-md-6">
-        <div style="position:relative;padding-bottom:75%;height:0;border-radius:12px;overflow:hidden;margin-top:8px;">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.2726856662234!2d77.3688502757536!3d28.65155278321624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfb10d5fe330f%3A0x3269916b6ae7c28f!2sIKUJI%20A%20CENTER%20FOR%20CHILDREN%20WITH%20SPECIAL%20NEEDS!5e0!3m2!1sen!2sin!4v1684087220661!5m2!1sen!2sin"
-            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen=""
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="IKUJI location on Google Maps"></iframe>
+        <div class="map-card">
+          {% include "map-embed.njk" %}
         </div>
       </div>
     </div>
   </div>
 </section>
+{% endblock %}
 
 {% block scripts %}
 <script src="/js/smart-form.js?v=2.0" defer></script>
+<script src="/js/engagement.js?v=1.0" defer></script>
 {% endblock %}

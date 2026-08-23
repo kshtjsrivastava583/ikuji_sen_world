@@ -18,3 +18,16 @@ dist/
 *~
 .idea/
 .vscode/
+
+# Playwright test artifacts
+tests/
+test-results/
+playwright-report/
+playwright.config.js
+
+# Helper scripts
+verify-site.mjs
+docs/
+
+# Mobile screenshots
+mobile-*.png

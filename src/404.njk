@@ -1,0 +1,32 @@
+---
+title: "Page Not Found — IKUJI SEN WORLD"
+description: "The page you are looking for could not be found."
+permalink: /404.html
+noindex: true
+---
+{% extends "base.njk" %}
+
+{% block content %}
+<section class="section-padding text-center error-page">
+  <div class="container">
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Page Not Found</h2>
+    <p class="error-desc">Sorry, the page you are looking for does not exist or has been moved.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
+      <a href="/" class="btn-primary-custom">
+        <i class="fa-solid fa-home"></i> Homepage
+      </a>
+      <a href="/about.html" class="btn-secondary-custom btn-outline">
+        <i class="fa-solid fa-info-circle"></i> About Us
+      </a>
+      <a href="/program.html" class="btn-secondary-custom btn-outline">
+        <i class="fa-solid fa-list"></i> Programs
+      </a>
+      <a href="/contact.html" class="btn-secondary-custom btn-outline">
+        <i class="fa-solid fa-phone"></i> Contact Us
+      </a>
+    </div>
+    <p style="color:var(--clr-text-muted);font-size:0.9rem;">Need help? Call us at <a href="tel:{{ site.phone }}" class="error-phone-link">{{ site.phoneDisplay }}</a></p>
+  </div>
+</section>
+{% endblock %}

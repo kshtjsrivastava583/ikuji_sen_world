@@ -1,0 +1,87 @@
+{# Smart Intake Form — Reusable Partial #}
+{# Pass `idSuffix` to avoid duplicate HTML IDs when form appears on multiple pages #}
+{% set sfx = idSuffix | default("") %}
+
+<div class="smart-form-container">
+  <div style="background:var(--clr-bg-alt);border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px;">
+    <i class="fa-solid fa-circle-info" style="color:var(--clr-primary);font-size:1.2rem;flex-shrink:0;"></i>
+    <p style="margin:0;font-size:0.9rem;color:var(--clr-text-muted);"><strong style="color:var(--clr-text);">What happens next?</strong> Fill out this form and our team will call you within 24 hours to schedule your <strong>free consultation</strong>.</p>
+  </div>
+  <form id="smart-intake-form" class="smart-form" autocomplete="off" data-endpoint="{{ site.formEndpoint }}" data-phone="{{ site.phoneDisplay }}">
+    <!-- Honeypot (bot protection) -->
+    <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
+    <!-- Progress Indicator -->
+    <div class="sf-progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+      <div class="sf-progress-bar" id="sf-progress-bar" style="width: 0%;"></div>
+      <div class="sf-step-dots">
+        <div class="sf-step-dot sf-dot-active" data-step="1"></div>
+        <div class="sf-step-dot" data-step="2"></div>
+        <div class="sf-step-dot" data-step="3"></div>
+      </div>
+    </div>
+
+    <!-- Step 1: Child Info -->
+    <div class="sf-step sf-active" id="sf-step-1">
+      <h3>Step 1: About Your Child</h3>
+      <p>Tell us a little bit about who we'll be helping.</p>
+      <div class="sf-group">
+        <label for="child-name{{ sfx }}">Child's Name</label>
+        <input type="text" id="child-name{{ sfx }}" placeholder="E.g. Aryan" name="Child Name" required />
+      </div>
+      <div class="sf-group">
+        <label for="child-age{{ sfx }}">Child's Age</label>
+        <input type="number" id="child-age{{ sfx }}" placeholder="E.g. 5" name="Child Age" required min="1" max="18" />
+      </div>
+      <button type="button" class="btn-primary-custom w-100 mt-3 justify-content-center" data-sf-next="2">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Step 2: Needs -->
+    <div class="sf-step" id="sf-step-2">
+      <h3>Step 2: Primary Concerns</h3>
+      <p>What areas are you most concerned about?</p>
+      <fieldset class="sf-checkbox-grid" aria-label="Primary concerns">
+        <legend class="sr-only">Select your primary concerns</legend>
+        <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Speech" aria-label="Speech and Language"> <div class="sf-card-content">🗣️ Speech & Language</div></label>
+        <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Behavior" aria-label="Behavior and Social"> <div class="sf-card-content">🧩 Behavior & Social</div></label>
+        <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Motor Skills" aria-label="Motor Skills OT/PT"> <div class="sf-card-content">🏃 Motor Skills (OT/PT)</div></label>
+        <label class="sf-checkbox-card"><input type="checkbox" name="Concerns" value="Academics" aria-label="Academics and Special Education"> <div class="sf-card-content">📚 Academics / SpEd</div></label>
+        <label class="sf-checkbox-card" style="grid-column: 1 / -1;"><input type="checkbox" name="Concerns" value="Diagnosis" aria-label="Needs Formal Diagnosis"> <div class="sf-card-content">📝 Needs Formal Diagnosis</div></label>
+      </fieldset>
+      <div class="d-flex gap-3 mt-4">
+        <button type="button" class="btn-back btn-secondary-custom flex-grow-1 justify-content-center" data-sf-prev="1" aria-label="Go back to step 1">Back</button>
+        <button type="button" class="btn-primary-custom flex-grow-1 justify-content-center" data-sf-next="3">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Step 3: Contact Info -->
+    <div class="sf-step" id="sf-step-3">
+      <h3>Step 3: How to reach you</h3>
+      <p>Where should Deepti Ma'am's team contact you?</p>
+      <div class="sf-group">
+        <label for="parent-name{{ sfx }}">Parent/Guardian Name</label>
+        <input type="text" id="parent-name{{ sfx }}" placeholder="Your Name" name="Parent Name" required />
+      </div>
+      <div class="sf-group">
+        <label for="parent-phone{{ sfx }}">Phone Number (WhatsApp preferred)</label>
+        <input type="tel" id="parent-phone{{ sfx }}" placeholder="+91 00000 00000" name="Phone Number" required minlength="10" pattern="[+]?[0-9\s-]{10,18}" title="Please enter a valid phone number" />
+      </div>
+      <div class="sf-group">
+        <label for="parent-email{{ sfx }}">Email Address (Optional)</label>
+        <input type="email" id="parent-email{{ sfx }}" placeholder="your@email.com" name="Email" />
+      </div>
+      <div class="d-flex gap-3 mt-4">
+        <button type="button" class="btn-back btn-secondary-custom flex-grow-1 justify-content-center" data-sf-prev="2" aria-label="Go back to step 2">Back</button>
+        <button type="submit" id="sf-submit-btn" class="btn-primary-custom flex-grow-1 justify-content-center"><i class="fa-solid fa-paper-plane"></i> Submit Request</button>
+      </div>
+    </div>    <!-- Success Message -->
+    <div class="sf-step form-success-msg" id="sf-step-success" aria-live="polite" role="status">
+      <div class="icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 style="color: var(--clr-primary);">Request Sent Successfully!</h3>
+      <p style="color:var(--clr-text-muted);">Thank you. Mrs. Deepti Srivastava's team will contact you <strong>within 24 hours</strong> to schedule your free consultation.</p>
+      <div class="form-success-actions">
+        <a href="https://wa.me/{{ site.phoneWa }}?text=Hi%2C%20I%20just%20submitted%20a%20consultation%20request%20for%20my%20child." target="_blank" rel="noopener" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp Now</a>
+        <a href="tel:{{ site.phone }}" class="btn-secondary-custom btn-outline"><i class="fa-solid fa-phone"></i> Call Us</a>
+      </div>
+    </div>
+  </form>
+</div>

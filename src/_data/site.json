@@ -1,0 +1,23 @@
+{
+  "url": "https://ikujisenworld.in",
+  "name": "IKUJI SEN WORLD",
+  "tagline": "A Center for Children with Special Needs",
+  "phone": "+918076738496",
+  "phoneDisplay": "+91 80767 38496",
+  "phoneWa": "918076738496",
+  "founder": "Deepti Srivastava",
+  "address": {
+    "street": "Lane no 2, 107 GF, Shakti Khand 4",
+    "locality": "Indirapuram, Ghaziabad",
+    "region": "Uttar Pradesh",
+    "postal": "201014",
+    "country": "IN"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/srivastavadeepti986/",
+    "instagram": "https://www.instagram.com/ikuji_limitlessjourneys/",
+    "linkedin": "https://www.linkedin.com/in/deepti-srivastava-2017661a4/"
+  },
+  "analytics": "G-J7RXXPYMPV",
+  "formEndpoint": "https://script.google.com/macros/s/AKfycby8CzJ9b5I-3VtYUWKzXvRXLN06Ri6UWBdmWJXEYJFFjwWwnVmrFs8R4vjBLMcT2WsYKA/exec"
+}

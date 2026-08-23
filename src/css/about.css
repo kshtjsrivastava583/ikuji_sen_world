@@ -8,16 +8,19 @@
   margin-top: 10px;
 }
 
-/* Check icons in the about list */
-.about .content ul i {
-  color: var(--clr-accent);
-}
 
 /*--------------------------------------------------------------
 # F.A.Q — Bootstrap Accordion Overrides
 --------------------------------------------------------------*/
 .faq {
-  padding: 60px 0;
+  padding: 80px 0;
+}
+
+.faq .accordion-item {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  overflow: hidden;
 }
 
 .faq .accordion-button:not(.collapsed) {
